@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Meghuu ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #ffc0cb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 460px;
+            width: 100%;
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255,105,180,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ---------- GENERATOR ---------- */
+        #generator input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            border: 2px solid #ffc0cb;
+            font-size: 16px;
+        }
+
+        #generator button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            cursor: pointer;
+        }
+
+        /* ---------- VALENTINE ---------- */
+        #valentine {
+            display: none;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .val-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .yes-btn {
+            background: #ff1493;
+            color: white;
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+        }
+
+            .no-btn.moving {
+                position: fixed;
+            }
+
+        /* ---------- SUCCESS ---------- */
+        #success {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .photo-card {
+            position: relative;
+            width: 100%;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+            .photo-card img {
+                width: 100%;
+                display: block;
+            }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .top-left {
+            top: 12px;
+            left: 12px;
+        }
+
+        .top-right {
+            top: 12px;
+            right: 12px;
+        }
+
+        .bottom-left {
+            bottom: 12px;
+            left: 12px;
+        }
+
+        .bottom-right {
+            bottom: 12px;
+            right: 12px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(-12px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff1493;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Music (must be in same repo) -->
+    <audio id="bgMusic" src="love-music.mp3"></audio>
+
+    <div class="container">
+
+        <!-- GENERATOR -->
+        <div id="generator">
+            <h1>💝 Valentine Link Generator</h1>
+            <form id="form">
+                <input id="from" placeholder="Your Name" required />
+                <input id="to" placeholder="Valentine Name" required />
+                <button type="submit">Generate Link 💖</button>
+            </form>
+        </div>
+
+        <!-- VALENTINE -->
+        <div id="valentine">
+            <h1><span id="toName"></span>, will you be my Valentine? 💖</h1>
+
+            <div class="buttons">
+                <button class="val-btn yes-btn" id="yes">Yes</button>
+                <button class="val-btn no-btn" id="no">No</button>
+            </div>
+
+            <div id="success">
+                <div class="photo-card">
+                    <img src="couple.jpg" alt="Us ❤️">
+
+                    <div class="heart top-left">💖</div>
+                    <div class="heart top-right">💘</div>
+                    <div class="heart bottom-left">💕</div>
+                    <div class="heart bottom-right">💞</div>
+                </div>
+
+                <div class="message">
+                    I love you Meghuu 💖<br>
+                    Have the most beautiful year ahead 🌸✨<br>
+                    Always us 💞
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>const params = new URLSearchParams(window.location.search);
+        const generator = document.getElementById("generator");
+        const valentine = document.getElementById("valentine");
+
+        if (params.get("from") && params.get("to")) {
+            generator.style.display = "none";
+            valentine.style.display = "block";
+            document.getElementById("toName").innerText = params.get("to");
+        }
+
+        document.getElementById("form").addEventListener("submit", e => {
+            e.preventDefault();
+            const from = document.getElementById("from").value;
+            const to = document.getElementById("to").value;
+            window.location.href =
+                `${location.pathname}?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+        });
+
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+
+        noBtn.addEventListener("mouseenter", () => {
+            noBtn.classList.add("moving");
+            noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+        });
+
+        yesBtn.addEventListener("click", () => {
+            document.getElementById("bgMusic").play();
+            document.getElementById("success").style.display = "block";
+        });</script>
+
+</body>
+</html>
